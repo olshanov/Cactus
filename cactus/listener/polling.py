@@ -3,6 +3,7 @@ import os
 import time
 import threading
 import logging
+import asyncio
 
 import six
 
@@ -50,6 +51,7 @@ class PollingListener(object):
         self._pause = False
 
     def _loop(self):
+        asyncio.set_event_loop(asyncio.new_event_loop())
         self._checksums = self.checksums()
 
         while True:

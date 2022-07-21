@@ -136,7 +136,7 @@ class Static(StaticCompatibilityLayer, ResourceURLHelperMixin):
         shutil.copy(self.full_source_path, pre_path)
 
         # Pre-process
-        logger.debug('Pre-processing: %s %s', self.src_name, self.pre_dir)
+        logger.debug('Pre-processing: %s.%s %s', self.src_name, self.src_extension, self.pre_dir)
 
         # Run processors (those might change the extension)
         self.final_extension = self.run_externals(self.src_extension, pre_path, self.site.external_manager.processors)

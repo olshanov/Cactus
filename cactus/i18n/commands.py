@@ -12,6 +12,11 @@ DEFAULT_COMMAND_KWARGS = {
     "pythonpath": None,
     "traceback": True,
     "all": False,
+    "force_color": True,
+    "no_color": False,
+    "exclude": [],
+    "ignore_patterns": [],
+    "fuzzy": False,
 }
 
 DEFAULT_MAKEMESSAGES_KWARGS = {
@@ -24,7 +29,11 @@ DEFAULT_MAKEMESSAGES_KWARGS = {
     "no_wrap": False,
     "no_location": False,
     "no_obsolete": False,
-    "keep_pot": False
+    "keep_pot": False,
+    "force_color": True,
+    "no_color": False,
+    "exclude": [],
+    "add_location": "full",
 }
 
 def WrappedCommandFactory(wrapped, default_kwargs=None):
