@@ -1,4 +1,5 @@
 #coding:utf-8
+import collections
 import six
 import inspect
 
@@ -6,6 +7,10 @@ import inspect
 
 
 FUNC_OBJ_ATTR = "__func__" if six.PY3 else "im_func"
+
+# inspect.ArgSpec was removed in Python 3.11
+ArgSpec = getattr(inspect, 'ArgSpec',
+                  collections.namedtuple('ArgSpec', 'args varargs keywords defaults'))
 
 
 def getargspec(obj):
@@ -43,7 +48,7 @@ def getargspec(obj):
             # NB: We use im_func so we work with
             #     instancemethod objects also.
             spec = inspect.getfullargspec(getattr(obj, FUNC_OBJ_ATTR))
-            return inspect.ArgSpec(spec.args[:1], spec.varargs, spec.varkw, spec.defaults)
+            return ArgSpec(spec.args[:1], spec.varargs, spec.varkw, spec.defaults)
         elif inspect.isclass(obj):
             return getargspec(obj.__init__)
         elif isinstance(obj, object):

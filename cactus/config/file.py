@@ -30,7 +30,7 @@ class ConfigFile(object):
         self._data = {}
 
         try:
-            self._data = yaml.load(open(self.path, "rU"), Loader=yaml.Loader)
+            self._data = yaml.load(open(self.path, "r"), Loader=yaml.Loader)
             self._dirty = False
         except IOError:
             logger.warning("Unable to load configuration at '{0}'. No file found.".format(self.path))
